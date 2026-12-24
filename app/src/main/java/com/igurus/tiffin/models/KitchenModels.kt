@@ -1,8 +1,11 @@
 package com.igurus.tiffin.models
 
+import kotlinx.serialization.Serializable
+
 /**
  * Top-level container matching `res/raw/kitchens.json`.
  */
+@Serializable
 data class KitchensResponse(
     val kitchens: List<Kitchen>
 )
@@ -10,6 +13,7 @@ data class KitchensResponse(
 /**
  * Represents a tiffin kitchen near the user along with its 7-day menu.
  */
+@Serializable
 data class Kitchen(
     val id: String,
     val name: String,
@@ -25,6 +29,7 @@ data class Kitchen(
 /**
  * Represents a single day's lunch and dinner menu for a kitchen.
  */
+@Serializable
 data class DailyMenu(
     val day: String,
     val lunch: String,
