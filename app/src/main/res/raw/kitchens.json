@@ -1,0 +1,652 @@
+{
+  "kitchens": [
+    {
+      "id": "kitchen_1",
+      "name": "Annapurna Home Kitchen",
+      "cuisine": "North Indian",
+      "pricePerTiffin": 120,
+      "isVeg": true,
+      "rating": 4.8,
+      "kitchenImageUrl": "https://images.pexels.com/photos/8629103/pexels-photo-8629103.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "cuisineImageUrl": "https://images.pexels.com/photos/29148133/pexels-photo-29148133.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "weeklyMenu": [
+        {
+          "day": "Monday",
+          "lunch": "Dal Tadka, Jeera Rice, 4 Phulkas, Aloo Gobhi, Boondi Raita",
+          "dinner": "Paneer Butter Masala, 3 Tandoori Rotis, Green Salad",
+          "dishImageUrl": "https://images.pexels.com/photos/5127316/pexels-photo-5127316.jpeg?auto=compress&cs=tinysrgb&w=800"
+        },
+        {
+          "day": "Tuesday",
+          "lunch": "Rajma Masala, Steamed Rice, 4 Rotis, Bhindi Fry",
+          "dinner": "Mix Veg Korma, 3 Laccha Parathas, Mint Chutney",
+          "dishImageUrl": "https://images.pexels.com/photos/12737914/pexels-photo-12737914.jpeg?auto=compress&cs=tinysrgb&w=800"
+        },
+        {
+          "day": "Wednesday",
+          "lunch": "Kadhi Pakora, Jeera Rice, 4 Phulkas, Jeera Aloo",
+          "dinner": "Matar Paneer, 3 Tawa Parathas, Onion Salad",
+          "dishImageUrl": "https://images.pexels.com/photos/9792458/pexels-photo-9792458.jpeg?auto=compress&cs=tinysrgb&w=800"
+        },
+        {
+          "day": "Thursday",
+          "lunch": "Chole Masala, 3 Puris, Steamed Rice, Cucumber Raita",
+          "dinner": "Dal Makhani, 3 Butter Rotis, Veg Pulao",
+          "dishImageUrl": "https://images.pexels.com/photos/36388454/pexels-photo-36388454/free-photo-of-traditional-indian-plate-with-puri-and-chole.jpeg?auto=compress&cs=tinysrgb&w=800"
+        },
+        {
+          "day": "Friday",
+          "lunch": "Yellow Dal Fry, Peas Pulao, 4 Phulkas, Baingan Bharta",
+          "dinner": "Shahi Paneer, 3 Plain Parathas, Gulab Jamun",
+          "dishImageUrl": "https://images.pexels.com/photos/35553000/pexels-photo-35553000/free-photo-of-close-up-of-fluffy-basmati-rice-with-green-peas.jpeg?auto=compress&cs=tinysrgb&w=800"
+        },
+        {
+          "day": "Saturday",
+          "lunch": "Aloo Paratha (2 pcs), Curd, Pickle, Veg Khichdi",
+          "dinner": "Dum Aloo, Dal Tadka, 4 Phulkas, Rice",
+          "dishImageUrl": "https://images.pexels.com/photos/33643313/pexels-photo-33643313.jpeg?auto=compress&cs=tinysrgb&w=800"
+        },
+        {
+          "day": "Sunday",
+          "lunch": "Special North Indian Thali with Paneer, Dal, Pulao, Raita & Sweet",
+          "dinner": "Moong Dal Khichdi, Kadhi, Roasted Papad, Gulab Jamun",
+          "dishImageUrl": "https://images.pexels.com/photos/8148149/pexels-photo-8148149.jpeg?auto=compress&cs=tinysrgb&w=800"
+        }
+      ]
+    },
+    {
+      "id": "kitchen_2",
+      "name": "Dakshin Spice Tiffins",
+      "cuisine": "South Indian",
+      "pricePerTiffin": 110,
+      "isVeg": true,
+      "rating": 4.7,
+      "kitchenImageUrl": "https://images.pexels.com/photos/6375553/pexels-photo-6375553.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "cuisineImageUrl": "https://images.pexels.com/photos/20422123/pexels-photo-20422123.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "weeklyMenu": [
+        {
+          "day": "Monday",
+          "lunch": "Sambar, Rasam, Steamed Rice, Poriyal, Appalam, Curd",
+          "dinner": "Masala Dosa (2 pcs), Coconut Chutney, Sambar",
+          "dishImageUrl": "https://images.pexels.com/photos/20422123/pexels-photo-20422123.jpeg?auto=compress&cs=tinysrgb&w=800"
+        },
+        {
+          "day": "Tuesday",
+          "lunch": "Lemon Rice, Curd Rice, Potato Podimas, Pickle",
+          "dinner": "Idli (4 pcs), Medu Vada (2 pcs), Tiffin Sambar",
+          "dishImageUrl": "https://images.pexels.com/photos/35514447/pexels-photo-35514447.jpeg?auto=compress&cs=tinysrgb&w=800"
+        },
+        {
+          "day": "Wednesday",
+          "lunch": "Bisi Bele Bath, Boondi, Beans Poriyal, Papad",
+          "dinner": "Rava Uttapam (2 pcs), Tomato & Coconut Chutney",
+          "dishImageUrl": "https://images.pexels.com/photos/958547/pexels-photo-958547.jpeg?auto=compress&cs=tinysrgb&w=800"
+        },
+        {
+          "day": "Thursday",
+          "lunch": "Drumstick Sambar, Tomato Rasam, Rice, Avial, Curd",
+          "dinner": "Set Dosa (3 pcs), Veg Kurma, Coconut Chutney",
+          "dishImageUrl": "https://images.pexels.com/photos/20422123/pexels-photo-20422123.jpeg?auto=compress&cs=tinysrgb&w=800"
+        },
+        {
+          "day": "Friday",
+          "lunch": "Tamarind Rice, Veg Kootu, Curd Rice, Appalam",
+          "dinner": "Podi Idli (4 pcs), Crispy Vada, Filter Coffee Pudding",
+          "dishImageUrl": "https://images.pexels.com/photos/35514447/pexels-photo-35514447.jpeg?auto=compress&cs=tinysrgb&w=800"
+        },
+        {
+          "day": "Saturday",
+          "lunch": "Vegetable Pulao, Veg Kurma, Onion Raita, Rice & Rasam",
+          "dinner": "Ghee Roast Dosa, Sambar, Trio of Chutneys",
+          "dishImageUrl": "https://images.pexels.com/photos/35553000/pexels-photo-35553000/free-photo-of-close-up-of-fluffy-basmati-rice-with-green-peas.jpeg?auto=compress&cs=tinysrgb&w=800"
+        },
+        {
+          "day": "Sunday",
+          "lunch": "Full South Indian Banana Leaf Meal with Payasam",
+          "dinner": "Appam (3 pcs), Vegetable Stew, Coconut Chutney",
+          "dishImageUrl": "https://images.pexels.com/photos/8148149/pexels-photo-8148149.jpeg?auto=compress&cs=tinysrgb&w=800"
+        }
+      ]
+    },
+    {
+      "id": "kitchen_3",
+      "name": "Nawab's Dastarkhwan",
+      "cuisine": "Hyderabadi",
+      "pricePerTiffin": 165,
+      "isVeg": false,
+      "rating": 4.9,
+      "kitchenImageUrl": "https://images.pexels.com/photos/24357593/pexels-photo-24357593.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "cuisineImageUrl": "https://images.pexels.com/photos/9609859/pexels-photo-9609859.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "weeklyMenu": [
+        {
+          "day": "Monday",
+          "lunch": "Hyderabadi Chicken Dum Biryani, Mirchi Ka Salan, Raita",
+          "dinner": "Chicken Korma, 3 Rumali Rotis, Baghara Rice",
+          "dishImageUrl": "https://images.pexels.com/photos/9609859/pexels-photo-9609859.jpeg?auto=compress&cs=tinysrgb&w=800"
+        },
+        {
+          "day": "Tuesday",
+          "lunch": "Khatti Dal, Talawa Gosht, Steamed Rice, Salad",
+          "dinner": "Egg Biryani, Onion Raita, Roasted Papad",
+          "dishImageUrl": "https://images.pexels.com/photos/31537385/pexels-photo-31537385.jpeg?auto=compress&cs=tinysrgb&w=800"
+        },
+        {
+          "day": "Wednesday",
+          "lunch": "Mutton Dum Biryani, Burani Raita, Double Ka Meetha",
+          "dinner": "Butter Chicken, 3 Butter Naan, Jeera Rice",
+          "dishImageUrl": "https://images.pexels.com/photos/7394819/pexels-photo-7394819.jpeg?auto=compress&cs=tinysrgb&w=800"
+        },
+        {
+          "day": "Thursday",
+          "lunch": "Baghara Khana, Chicken 65 Masala, Dalcha",
+          "dinner": "Keema Matar, 4 Phulkas, Green Chutney",
+          "dishImageUrl": "https://images.pexels.com/photos/9738983/pexels-photo-9738983.jpeg?auto=compress&cs=tinysrgb&w=800"
+        },
+        {
+          "day": "Friday",
+          "lunch": "Royal Chicken Zafrani Biryani, Salan, Gulab Jamun",
+          "dinner": "Tandoori Chicken Half, 2 Parathas, Mint Chutney",
+          "dishImageUrl": "https://images.pexels.com/photos/36895285/pexels-photo-36895285.jpeg?auto=compress&cs=tinysrgb&w=800"
+        },
+        {
+          "day": "Saturday",
+          "lunch": "Egg Masala Curry, Jeera Rice, Khatti Dal, 3 Rotis",
+          "dinner": "Chicken Nizami Handi, 3 Tandoori Rotis, Salad",
+          "dishImageUrl": "https://images.pexels.com/photos/37295815/pexels-photo-37295815.jpeg?auto=compress&cs=tinysrgb&w=800"
+        },
+        {
+          "day": "Sunday",
+          "lunch": "Special Sunday Mutton Biryani Feast with Qubani Ka Meetha",
+          "dinner": "Chicken Tikka Masala, 3 Phulkas, Dal Tadka",
+          "dishImageUrl": "https://images.pexels.com/photos/1624487/pexels-photo-1624487.jpeg?auto=compress&cs=tinysrgb&w=800"
+        }
+      ]
+    },
+    {
+      "id": "kitchen_4",
+      "name": "Bebe Di Rasoi",
+      "cuisine": "Punjabi",
+      "pricePerTiffin": 145,
+      "isVeg": false,
+      "rating": 4.6,
+      "kitchenImageUrl": "https://images.pexels.com/photos/6287459/pexels-photo-6287459.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "cuisineImageUrl": "https://images.pexels.com/photos/37295815/pexels-photo-37295815.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "weeklyMenu": [
+        {
+          "day": "Monday",
+          "lunch": "Butter Chicken, Dal Makhani, 3 Butter Rotis, Jeera Rice",
+          "dinner": "Amritsari Chole, 2 Kulchas, Sirka Pyaaz",
+          "dishImageUrl": "https://images.pexels.com/photos/37295815/pexels-photo-37295815.jpeg?auto=compress&cs=tinysrgb&w=800"
+        },
+        {
+          "day": "Tuesday",
+          "lunch": "Rajma Chawal, Boondi Raita, 2 Ghee Rotis",
+          "dinner": "Kadhai Chicken, 3 Tandoori Rotis, Green Salad",
+          "dishImageUrl": "https://images.pexels.com/photos/12737914/pexels-photo-12737914.jpeg?auto=compress&cs=tinysrgb&w=800"
+        },
+        {
+          "day": "Wednesday",
+          "lunch": "Punjabi Kadhi, Steamed Rice, Aloo Paratha, Pickle",
+          "dinner": "Chicken Tikka Gravy, 3 Lachha Parathas",
+          "dishImageUrl": "https://images.pexels.com/photos/39833402/pexels-photo-39833402.jpeg?auto=compress&cs=tinysrgb&w=800"
+        },
+        {
+          "day": "Thursday",
+          "lunch": "Sarson Da Saag, 2 Makki Di Roti, White Butter, Jaggery",
+          "dinner": "Egg Bhurji, Dal Fry, 4 Phulkas, Rice",
+          "dishImageUrl": "https://images.pexels.com/photos/29148133/pexels-photo-29148133.jpeg?auto=compress&cs=tinysrgb&w=800"
+        },
+        {
+          "day": "Friday",
+          "lunch": "Dhaba Chicken Curry, Jeera Rice, 3 Rotis, Raita",
+          "dinner": "Paneer Tikka Masala, 3 Butter Naan, Gulab Jamun",
+          "dishImageUrl": "https://images.pexels.com/photos/5127316/pexels-photo-5127316.jpeg?auto=compress&cs=tinysrgb&w=800"
+        },
+        {
+          "day": "Saturday",
+          "lunch": "Chana Masala, 3 Bhaturas, Lassi Cup, Onion Salad",
+          "dinner": "Tandoori Chicken, Dal Tadka, 3 Rotis",
+          "dishImageUrl": "https://images.pexels.com/photos/36895285/pexels-photo-36895285.jpeg?auto=compress&cs=tinysrgb&w=800"
+        },
+        {
+          "day": "Sunday",
+          "lunch": "Punjabi Non-Veg Maharaja Thali with Gulab Jamun",
+          "dinner": "Dal Makhani, Jeera Pulao, 3 Tawa Parathas",
+          "dishImageUrl": "https://images.pexels.com/photos/15014918/pexels-photo-15014918/free-photo-of-bowl-with-gulab-jamun-sweet.jpeg?auto=compress&cs=tinysrgb&w=800"
+        }
+      ]
+    },
+    {
+      "id": "kitchen_5",
+      "name": "Gharana Gujarati Dabba",
+      "cuisine": "Gujarati",
+      "pricePerTiffin": 100,
+      "isVeg": true,
+      "rating": 4.5,
+      "kitchenImageUrl": "https://images.pexels.com/photos/8647068/pexels-photo-8647068.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "cuisineImageUrl": "https://images.pexels.com/photos/8148149/pexels-photo-8148149.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "weeklyMenu": [
+        {
+          "day": "Monday",
+          "lunch": "Gujarati Dal, Steamed Rice, 5 Fulka Rotlis, Sev Tameta, Chaas",
+          "dinner": "Methi Thepla (4 pcs), Batata Nu Shaak, Pickle",
+          "dishImageUrl": "https://images.pexels.com/photos/8148149/pexels-photo-8148149.jpeg?auto=compress&cs=tinysrgb&w=800"
+        },
+        {
+          "day": "Tuesday",
+          "lunch": "Gujarati Kadhi, Khichdi, Bharela Ringan, Roasted Papad",
+          "dinner": "Dal Dhokli, Salad, Masala Chaas",
+          "dishImageUrl": "https://images.pexels.com/photos/12737914/pexels-photo-12737914.jpeg?auto=compress&cs=tinysrgb&w=800"
+        },
+        {
+          "day": "Wednesday",
+          "lunch": "Tuvar Dal, Rice, 5 Rotlis, Ringan Batata Nu Shaak, Khaman",
+          "dinner": "Handvo (2 slices), Green Chutney, Masala Khichdi",
+          "dishImageUrl": "https://images.pexels.com/photos/958547/pexels-photo-958547.jpeg?auto=compress&cs=tinysrgb&w=800"
+        },
+        {
+          "day": "Thursday",
+          "lunch": "Undhiyu, 4 Puris, Gujarati Dal, Steamed Rice",
+          "dinner": "Bhakhri (2 pcs), Lasaniya Batata, Sweet Kadhi",
+          "dishImageUrl": "https://images.pexels.com/photos/36388454/pexels-photo-36388454/free-photo-of-traditional-indian-plate-with-puri-and-chole.jpeg?auto=compress&cs=tinysrgb&w=800"
+        },
+        {
+          "day": "Friday",
+          "lunch": "Moong Dal, Rice, 5 Rotlis, Tindora Nu Shaak, Dhokla",
+          "dinner": "Paneer Bhurji, 4 Rotlis, Chaas",
+          "dishImageUrl": "https://images.pexels.com/photos/37180955/pexels-photo-37180955.jpeg?auto=compress&cs=tinysrgb&w=800"
+        },
+        {
+          "day": "Saturday",
+          "lunch": "Puran Poli (2 pcs), Katachi Amti, Rice, Batata Vada",
+          "dinner": "Vaghareli Khichdi, Kadhi, Papad, Chaas",
+          "dishImageUrl": "https://images.pexels.com/photos/37153389/pexels-photo-37153389.jpeg?auto=compress&cs=tinysrgb&w=800"
+        },
+        {
+          "day": "Sunday",
+          "lunch": "Kathiyawadi Special Thali with Bajra Rotlo, Olo & Gulab Jamun",
+          "dinner": "Dahi Tikhari, 4 Rotlis, Moong Dal Khichdi",
+          "dishImageUrl": "https://images.pexels.com/photos/15014918/pexels-photo-15014918/free-photo-of-bowl-with-gulab-jamun-sweet.jpeg?auto=compress&cs=tinysrgb&w=800"
+        }
+      ]
+    },
+    {
+      "id": "kitchen_6",
+      "name": "Aaji's Maharashtrian Mess",
+      "cuisine": "Maharashtrian",
+      "pricePerTiffin": 105,
+      "isVeg": true,
+      "rating": 4.6,
+      "kitchenImageUrl": "https://images.pexels.com/photos/12128381/pexels-photo-12128381.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "cuisineImageUrl": "https://images.pexels.com/photos/958547/pexels-photo-958547.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "weeklyMenu": [
+        {
+          "day": "Monday",
+          "lunch": "Varan Bhaat, Toop, 3 Chapati, Batata Bhaji, Koshimbir",
+          "dinner": "Pithla Bhakri (2 Jowar Bhakris), Thecha, Solkadhi",
+          "dishImageUrl": "https://images.pexels.com/photos/958547/pexels-photo-958547.jpeg?auto=compress&cs=tinysrgb&w=800"
+        },
+        {
+          "day": "Tuesday",
+          "lunch": "Amti, Indrayani Rice, 3 Chapati, Bharli Vangi",
+          "dinner": "Misal Pav (2 Pav), Farsan, Curd Bowl",
+          "dishImageUrl": "https://images.pexels.com/photos/37180955/pexels-photo-37180955.jpeg?auto=compress&cs=tinysrgb&w=800"
+        },
+        {
+          "day": "Wednesday",
+          "lunch": "Matki Usal, Varan Bhaat, 3 Chapati, Bhendi Fry",
+          "dinner": "Thalipeeth (2 pcs), White Butter, Curd",
+          "dishImageUrl": "https://images.pexels.com/photos/39833402/pexels-photo-39833402.jpeg?auto=compress&cs=tinysrgb&w=800"
+        },
+        {
+          "day": "Thursday",
+          "lunch": "Masale Bhaat, Takachi Kadhi, 3 Chapati, Kurdai",
+          "dinner": "Zunka, 2 Bajra Bhakris, Onion & Lemon",
+          "dishImageUrl": "https://images.pexels.com/photos/35553000/pexels-photo-35553000/free-photo-of-close-up-of-fluffy-basmati-rice-with-green-peas.jpeg?auto=compress&cs=tinysrgb&w=800"
+        },
+        {
+          "day": "Friday",
+          "lunch": "Chavali Usal, Varan Bhaat, 3 Chapati, Aloo Methi",
+          "dinner": "Sabudana Khichdi, Peanut Chutney, Sweet Curd",
+          "dishImageUrl": "https://images.pexels.com/photos/12737914/pexels-photo-12737914.jpeg?auto=compress&cs=tinysrgb&w=800"
+        },
+        {
+          "day": "Saturday",
+          "lunch": "Kala Vatana Sambar, Rice, 3 Chapati, Kothimbir Vadi",
+          "dinner": "Puri Bhaji (4 Puris), Shrikhand Cup",
+          "dishImageUrl": "https://images.pexels.com/photos/36388454/pexels-photo-36388454/free-photo-of-traditional-indian-plate-with-puri-and-chole.jpeg?auto=compress&cs=tinysrgb&w=800"
+        },
+        {
+          "day": "Sunday",
+          "lunch": "Puran Poli Special Thali with Amti, Batata Bhaji & Basundi",
+          "dinner": "Dal Khichdi, Roasted Papad, Pickle",
+          "dishImageUrl": "https://images.pexels.com/photos/8148149/pexels-photo-8148149.jpeg?auto=compress&cs=tinysrgb&w=800"
+        }
+      ]
+    },
+    {
+      "id": "kitchen_7",
+      "name": "Sonar Bangla Kitchen",
+      "cuisine": "Bengali",
+      "pricePerTiffin": 150,
+      "isVeg": false,
+      "rating": 4.8,
+      "kitchenImageUrl": "https://images.pexels.com/photos/29713266/pexels-photo-29713266.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "cuisineImageUrl": "https://images.pexels.com/photos/9792458/pexels-photo-9792458.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "weeklyMenu": [
+        {
+          "day": "Monday",
+          "lunch": "Shukto, Musoor Dal, Steamed Rice, Rui Macher Jhol, Begun Bhaja",
+          "dinner": "Luchi (4 pcs), Cholar Dal, Aloo Dum",
+          "dishImageUrl": "https://images.pexels.com/photos/33643313/pexels-photo-33643313.jpeg?auto=compress&cs=tinysrgb&w=800"
+        },
+        {
+          "day": "Tuesday",
+          "lunch": "Bhaja Moong Dal, Rice, Chicken Kosha, Jhuri Aloo Bhaja",
+          "dinner": "Ruti (4 pcs), Dim Kosha (Egg Curry), Salad",
+          "dishImageUrl": "https://images.pexels.com/photos/9792458/pexels-photo-9792458.jpeg?auto=compress&cs=tinysrgb&w=800"
+        },
+        {
+          "day": "Wednesday",
+          "lunch": "Pabda Macher Jhal, Dal, Rice, Potol Chingri",
+          "dinner": "Basanti Pulao, Paneer Dalna, Tomato Chutney",
+          "dishImageUrl": "https://images.pexels.com/photos/35553000/pexels-photo-35553000/free-photo-of-close-up-of-fluffy-basmati-rice-with-green-peas.jpeg?auto=compress&cs=tinysrgb&w=800"
+        },
+        {
+          "day": "Thursday",
+          "lunch": "Dhokar Dalna, Moong Dal, Rice, Doi Katla",
+          "dinner": "Mughlai Paratha, Aloo Tarkari, Salad",
+          "dishImageUrl": "https://images.pexels.com/photos/39833402/pexels-photo-39833402.jpeg?auto=compress&cs=tinysrgb&w=800"
+        },
+        {
+          "day": "Friday",
+          "lunch": "Sorshe Ilish, Musoor Dal, Gobindobhog Rice, Beguni",
+          "dinner": "Kolkata Egg Roll / Chicken Curry with 3 Parathas",
+          "dishImageUrl": "https://images.pexels.com/photos/37295815/pexels-photo-37295815.jpeg?auto=compress&cs=tinysrgb&w=800"
+        },
+        {
+          "day": "Saturday",
+          "lunch": "Khichuri, Labra, Begun Bhaja, Tomato Khejur Chutney",
+          "dinner": "Kosha Mangsho, 3 Luchis, Steamed Rice",
+          "dishImageUrl": "https://images.pexels.com/photos/1624487/pexels-photo-1624487.jpeg?auto=compress&cs=tinysrgb&w=800"
+        },
+        {
+          "day": "Sunday",
+          "lunch": "Kolkata Mutton Biryani, Aloo, Boiled Egg, Mishti Doi",
+          "dinner": "Cholar Dal, 4 Rutis, Aloor Dum, Gulab Jamun",
+          "dishImageUrl": "https://images.pexels.com/photos/31537385/pexels-photo-31537385.jpeg?auto=compress&cs=tinysrgb&w=800"
+        }
+      ]
+    },
+    {
+      "id": "kitchen_8",
+      "name": "Malabar Coast Tiffins",
+      "cuisine": "Kerala Coastal",
+      "pricePerTiffin": 140,
+      "isVeg": false,
+      "rating": 4.7,
+      "kitchenImageUrl": "https://images.pexels.com/photos/7614540/pexels-photo-7614540.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "cuisineImageUrl": "https://images.pexels.com/photos/35514447/pexels-photo-35514447.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "weeklyMenu": [
+        {
+          "day": "Monday",
+          "lunch": "Matta Rice, Kerala Fish Curry, Cabbage Thoran, Moru",
+          "dinner": "Malabar Parotta (2 pcs), Chicken Roast",
+          "dishImageUrl": "https://images.pexels.com/photos/39833402/pexels-photo-39833402.jpeg?auto=compress&cs=tinysrgb&w=800"
+        },
+        {
+          "day": "Tuesday",
+          "lunch": "Matta Rice, Avial, Sambar, Egg Roast, Pappadam",
+          "dinner": "Appam (3 pcs), Nadan Chicken Stew",
+          "dishImageUrl": "https://images.pexels.com/photos/35514447/pexels-photo-35514447.jpeg?auto=compress&cs=tinysrgb&w=800"
+        },
+        {
+          "day": "Wednesday",
+          "lunch": "Thalassery Chicken Biryani, Date Pickle, Raita",
+          "dinner": "Idiyappam (4 pcs), Kadala Curry",
+          "dishImageUrl": "https://images.pexels.com/photos/9609859/pexels-photo-9609859.jpeg?auto=compress&cs=tinysrgb&w=800"
+        },
+        {
+          "day": "Thursday",
+          "lunch": "Matta Rice, Fish Fry, Parippu Curry, Beans Mezhukkupuratti",
+          "dinner": "Puttu, Nadan Egg Curry, Banana",
+          "dishImageUrl": "https://images.pexels.com/photos/31537385/pexels-photo-31537385.jpeg?auto=compress&cs=tinysrgb&w=800"
+        },
+        {
+          "day": "Friday",
+          "lunch": "Matta Rice, Fish Moilee, Beetroot Thoran, Rasam",
+          "dinner": "Malabar Parotta (2 pcs), Pepper Chicken",
+          "dishImageUrl": "https://images.pexels.com/photos/37180955/pexels-photo-37180955.jpeg?auto=compress&cs=tinysrgb&w=800"
+        },
+        {
+          "day": "Saturday",
+          "lunch": "Ghee Rice, Malabar Chicken Curry, Onion Salad",
+          "dinner": "Dosa (3 pcs), Mutton Stew, Coconut Chutney",
+          "dishImageUrl": "https://images.pexels.com/photos/20422123/pexels-photo-20422123.jpeg?auto=compress&cs=tinysrgb&w=800"
+        },
+        {
+          "day": "Sunday",
+          "lunch": "Kerala Sadya & Fish Fry Feast with Ada Pradhaman",
+          "dinner": "Appam (3 pcs), Egg Roast, Moru",
+          "dishImageUrl": "https://images.pexels.com/photos/8148149/pexels-photo-8148149.jpeg?auto=compress&cs=tinysrgb&w=800"
+        }
+      ]
+    },
+    {
+      "id": "kitchen_9",
+      "name": "Marwar Royal Thali",
+      "cuisine": "Rajasthani",
+      "pricePerTiffin": 130,
+      "isVeg": true,
+      "rating": 4.4,
+      "kitchenImageUrl": "https://images.pexels.com/photos/4253133/pexels-photo-4253133.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "cuisineImageUrl": "https://images.pexels.com/photos/1624487/pexels-photo-1624487.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "weeklyMenu": [
+        {
+          "day": "Monday",
+          "lunch": "Gatte Ki Sabzi, Panchmel Dal, 4 Ghee Phulkas, Rice",
+          "dinner": "Ker Sangri, 2 Bajra Rotis, Masala Chaas",
+          "dishImageUrl": "https://images.pexels.com/photos/1624487/pexels-photo-1624487.jpeg?auto=compress&cs=tinysrgb&w=800"
+        },
+        {
+          "day": "Tuesday",
+          "lunch": "Rajasthani Kadhi, Jeera Rice, 4 Rotis, Papad Mangodi",
+          "dinner": "Aloo Pyaaz Sabzi, 2 Missi Rotis, Garlic Chutney",
+          "dishImageUrl": "https://images.pexels.com/photos/33643313/pexels-photo-33643313.jpeg?auto=compress&cs=tinysrgb&w=800"
+        },
+        {
+          "day": "Wednesday",
+          "lunch": "Dal Baati Churma (3 Baatis), Garlic Chutney, Chaas",
+          "dinner": "Sev Tamatar, 4 Tawa Rotis, Moong Dal",
+          "dishImageUrl": "https://images.pexels.com/photos/29148133/pexels-photo-29148133.jpeg?auto=compress&cs=tinysrgb&w=800"
+        },
+        {
+          "day": "Thursday",
+          "lunch": "Pithod Ki Sabzi, Dal Tadka, Rice, 4 Phulkas",
+          "dinner": "Bikaneri Bhujia Sabzi, 3 Parathas, Curd",
+          "dishImageUrl": "https://images.pexels.com/photos/39833402/pexels-photo-39833402.jpeg?auto=compress&cs=tinysrgb&w=800"
+        },
+        {
+          "day": "Friday",
+          "lunch": "Makai Matar, Panchmel Dal, 4 Rotis, Boondi Raita",
+          "dinner": "Pyaaz Kachori (2 pcs), Aloo Sabzi, Gulab Jamun",
+          "dishImageUrl": "https://images.pexels.com/photos/37153389/pexels-photo-37153389.jpeg?auto=compress&cs=tinysrgb&w=800"
+        },
+        {
+          "day": "Saturday",
+          "lunch": "Besan Chilla, Aloo Sabzi, Rice, Kadhi",
+          "dinner": "Govind Gatta Curry, 3 Missi Rotis, Salad",
+          "dishImageUrl": "https://images.pexels.com/photos/9792458/pexels-photo-9792458.jpeg?auto=compress&cs=tinysrgb&w=800"
+        },
+        {
+          "day": "Sunday",
+          "lunch": "Rajasthani Dal Baati Churma & Malpua Special Thali",
+          "dinner": "Khichdi, Kadhi, Roasted Papad, Chaas",
+          "dishImageUrl": "https://images.pexels.com/photos/8148149/pexels-photo-8148149.jpeg?auto=compress&cs=tinysrgb&w=800"
+        }
+      ]
+    },
+    {
+      "id": "kitchen_10",
+      "name": "Sattvik Jain Bhojanalay",
+      "cuisine": "Jain Homestyle",
+      "pricePerTiffin": 115,
+      "isVeg": true,
+      "rating": 4.9,
+      "kitchenImageUrl": "https://images.pexels.com/photos/27685507/pexels-photo-27685507.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "cuisineImageUrl": "https://images.pexels.com/photos/12737914/pexels-photo-12737914.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "weeklyMenu": [
+        {
+          "day": "Monday",
+          "lunch": "Jain Toor Dal, Steamed Rice, 4 Phulkas, Kela Nu Shaak, Curd",
+          "dinner": "Jain Paneer Makhani, 3 Rotis, Cucumber Salad",
+          "dishImageUrl": "https://images.pexels.com/photos/5127316/pexels-photo-5127316.jpeg?auto=compress&cs=tinysrgb&w=800"
+        },
+        {
+          "day": "Tuesday",
+          "lunch": "Jain Kadhi, Khichdi, Bhindi Fry, Roasted Papad",
+          "dinner": "Chole Masala (No Onion/Garlic), 3 Puris, Chaas",
+          "dishImageUrl": "https://images.pexels.com/photos/36388454/pexels-photo-36388454/free-photo-of-traditional-indian-plate-with-puri-and-chole.jpeg?auto=compress&cs=tinysrgb&w=800"
+        },
+        {
+          "day": "Wednesday",
+          "lunch": "Moong Dal Fry, Jeera Rice, 4 Phulkas, Lauki Chana Dal",
+          "dinner": "Jain Pav Bhaji (Raw Banana), 2 Butter Pav, Lemon",
+          "dishImageUrl": "https://images.pexels.com/photos/12737914/pexels-photo-12737914.jpeg?auto=compress&cs=tinysrgb&w=800"
+        },
+        {
+          "day": "Thursday",
+          "lunch": "Jain Rajma, Steamed Rice, 4 Phulkas, Cabbage Peas Sabzi",
+          "dinner": "Palak Paneer (Jain), 3 Tawa Parathas, Curd",
+          "dishImageUrl": "https://images.pexels.com/photos/958547/pexels-photo-958547.jpeg?auto=compress&cs=tinysrgb&w=800"
+        },
+        {
+          "day": "Friday",
+          "lunch": "Jain Dal Tadka, Peas Pulao, 4 Phulkas, Tindora Fry",
+          "dinner": "Jain Masala Dosa (Raw Banana), Coconut Chutney, Sambar",
+          "dishImageUrl": "https://images.pexels.com/photos/20422123/pexels-photo-20422123.jpeg?auto=compress&cs=tinysrgb&w=800"
+        },
+        {
+          "day": "Saturday",
+          "lunch": "Jain Dal Dhokli, Salad, Papad, Sweet Lassi",
+          "dinner": "Kaju Matar Masala, 3 Tandoori Rotis, Jeera Rice",
+          "dishImageUrl": "https://images.pexels.com/photos/9792458/pexels-photo-9792458.jpeg?auto=compress&cs=tinysrgb&w=800"
+        },
+        {
+          "day": "Sunday",
+          "lunch": "Jain Festive Thali with Shahi Paneer, Dal, Pulao & Gulab Jamun",
+          "dinner": "Moong Dal Khichdi, Kadhi, Roasted Papad",
+          "dishImageUrl": "https://images.pexels.com/photos/15014918/pexels-photo-15014918/free-photo-of-bowl-with-gulab-jamun-sweet.jpeg?auto=compress&cs=tinysrgb&w=800"
+        }
+      ]
+    },
+    {
+      "id": "kitchen_11",
+      "name": "Lucknowi Zaika Kitchen",
+      "cuisine": "Awadhi",
+      "pricePerTiffin": 175,
+      "isVeg": false,
+      "rating": 4.8,
+      "kitchenImageUrl": "https://images.pexels.com/photos/4253132/pexels-photo-4253132.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "cuisineImageUrl": "https://images.pexels.com/photos/7394819/pexels-photo-7394819.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "weeklyMenu": [
+        {
+          "day": "Monday",
+          "lunch": "Awadhi Chicken Biryani, Raita, Shami Kabab (2 pcs)",
+          "dinner": "Nihari Gosht, 2 Sheermal / Kulchas, Lemon",
+          "dishImageUrl": "https://images.pexels.com/photos/7394819/pexels-photo-7394819.jpeg?auto=compress&cs=tinysrgb&w=800"
+        },
+        {
+          "day": "Tuesday",
+          "lunch": "Dal Sultani, Steamed Rice, Murgh Musallam, 3 Rotis",
+          "dinner": "Galouti Kabab (2 pcs), 2 Ulte Tawe Ka Paratha",
+          "dishImageUrl": "https://images.pexels.com/photos/39833402/pexels-photo-39833402.jpeg?auto=compress&cs=tinysrgb&w=800"
+        },
+        {
+          "day": "Wednesday",
+          "lunch": "Lucknowi Mutton Yakhni Pulao, Burani Raita, Salad",
+          "dinner": "Butter Chicken, 3 Butter Naan, Dal Tadka",
+          "dishImageUrl": "https://images.pexels.com/photos/37295815/pexels-photo-37295815.jpeg?auto=compress&cs=tinysrgb&w=800"
+        },
+        {
+          "day": "Thursday",
+          "lunch": "Egg Korma, Jeera Rice, 3 Tandoori Rotis, Raita",
+          "dinner": "Chicken Rezala, 3 Rumali Rotis, Onion Rings",
+          "dishImageUrl": "https://images.pexels.com/photos/31537385/pexels-photo-31537385.jpeg?auto=compress&cs=tinysrgb&w=800"
+        },
+        {
+          "day": "Friday",
+          "lunch": "Royal Awadhi Dum Biryani, Salan, Shahi Tukda",
+          "dinner": "Tandoori Chicken, 2 Parathas, Mint Chutney",
+          "dishImageUrl": "https://images.pexels.com/photos/36895285/pexels-photo-36895285.jpeg?auto=compress&cs=tinysrgb&w=800"
+        },
+        {
+          "day": "Saturday",
+          "lunch": "Keema Kaleji, 3 Roomali Rotis, Steamed Rice",
+          "dinner": "Kadhai Paneer, Dal Sultani, 3 Tandoori Rotis",
+          "dishImageUrl": "https://images.pexels.com/photos/1624487/pexels-photo-1624487.jpeg?auto=compress&cs=tinysrgb&w=800"
+        },
+        {
+          "day": "Sunday",
+          "lunch": "Nawab's Sunday Dastarkhwan Thali with Biryani & Gulab Jamun",
+          "dinner": "Chicken Korma, 3 Phulkas, Jeera Rice",
+          "dishImageUrl": "https://images.pexels.com/photos/9738983/pexels-photo-9738983.jpeg?auto=compress&cs=tinysrgb&w=800"
+        }
+      ]
+    },
+    {
+      "id": "kitchen_12",
+      "name": "Madurai Chettinad Mess",
+      "cuisine": "Chettinad",
+      "pricePerTiffin": 135,
+      "isVeg": false,
+      "rating": 4.5,
+      "kitchenImageUrl": "https://images.pexels.com/photos/36430088/pexels-photo-36430088.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "cuisineImageUrl": "https://images.pexels.com/photos/37180955/pexels-photo-37180955.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "weeklyMenu": [
+        {
+          "day": "Monday",
+          "lunch": "Chettinad Chicken Curry, Steamed Rice, Rasam, Cabbage Poriyal",
+          "dinner": "Kothu Parotta (Chicken), Salna, Onion Raita",
+          "dishImageUrl": "https://images.pexels.com/photos/37180955/pexels-photo-37180955.jpeg?auto=compress&cs=tinysrgb&w=800"
+        },
+        {
+          "day": "Tuesday",
+          "lunch": "Meen Kuzhambu (Fish Curry), Rice, Appalam, Curd",
+          "dinner": "Idli (4 pcs), Chicken Salna, Tomato Chutney",
+          "dishImageUrl": "https://images.pexels.com/photos/35514447/pexels-photo-35514447.jpeg?auto=compress&cs=tinysrgb&w=800"
+        },
+        {
+          "day": "Wednesday",
+          "lunch": "Chettinad Mutton Chukka, Sambar, Rice, Rasam",
+          "dinner": "Kari Dosa (2 pcs), Chicken Gravy, Coconut Chutney",
+          "dishImageUrl": "https://images.pexels.com/photos/20422123/pexels-photo-20422123.jpeg?auto=compress&cs=tinysrgb&w=800"
+        },
+        {
+          "day": "Thursday",
+          "lunch": "Pepper Chicken Fry, Paruppu Kuzhambu, Rice, Curd",
+          "dinner": "Veechu Parotta (2 pcs), Egg Salna",
+          "dishImageUrl": "https://images.pexels.com/photos/39833402/pexels-photo-39833402.jpeg?auto=compress&cs=tinysrgb&w=800"
+        },
+        {
+          "day": "Friday",
+          "lunch": "Dindigul Seeraga Samba Chicken Biryani, Raita, Dalcha",
+          "dinner": "Uttapam (2 pcs), Kara Chutney, Sambar",
+          "dishImageUrl": "https://images.pexels.com/photos/9609859/pexels-photo-9609859.jpeg?auto=compress&cs=tinysrgb&w=800"
+        },
+        {
+          "day": "Saturday",
+          "lunch": "Egg Kuzhambu, Rice, Beans Thoran, Rasam, Appalam",
+          "dinner": "Chicken 65, 2 Parathas, Salna",
+          "dishImageUrl": "https://images.pexels.com/photos/36895285/pexels-photo-36895285.jpeg?auto=compress&cs=tinysrgb&w=800"
+        },
+        {
+          "day": "Sunday",
+          "lunch": "Chettinad Non-Veg Feast with Chicken, Mutton & Payasam",
+          "dinner": "Idiyappam (4 pcs), Chicken Kurma",
+          "dishImageUrl": "https://images.pexels.com/photos/9738983/pexels-photo-9738983.jpeg?auto=compress&cs=tinysrgb&w=800"
+        }
+      ]
+    }
+  ]
+}
