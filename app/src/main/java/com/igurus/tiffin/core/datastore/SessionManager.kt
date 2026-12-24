@@ -5,6 +5,7 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
+import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
@@ -79,10 +80,27 @@ class SessionManager(
         }
     }
 
+    val launchCountFlow: Flow<Int> = preferencesFlow.map { it[KEY_LAUNCH_COUNT] ?: 0 }
+
+    suspend fun getLaunchCount(): Int = launchCountFlow.first()
+
+    /**
+     * Atomically increments and returns the persisted app launch count.
+     */
+    suspend fun incrementAndGetLaunchCount(): Int {
+        var updatedCount = 0
+        context.sessionDataStore.edit { prefs ->
+            updatedCount = (prefs[KEY_LAUNCH_COUNT] ?: 0) + 1
+            prefs[KEY_LAUNCH_COUNT] = updatedCount
+        }
+        return updatedCount
+    }
+
     suspend fun getCurrentSession(): UserSession? = userSessionFlow.first()
 
     private companion object {
         val KEY_USER_UID = longPreferencesKey("user_uid")
         val KEY_USER_NAME = stringPreferencesKey("user_name")
+        val KEY_LAUNCH_COUNT = intPreferencesKey("app_launch_count")
     }
 }

@@ -36,11 +36,15 @@ interface SubscriptionDao {
     @Query("SELECT * FROM subscriptions WHERE uid = :uid AND is_active = 1 ORDER BY id DESC LIMIT 1")
     fun observeActiveSubscription(uid: Long): Flow<Subscription?>
 
-    @Query("SELECT EXISTS(SELECT 1 FROM subscriptions WHERE uid = :uid AND is_active = 1)")
-    suspend fun hasActiveSubscription(uid: Long): Boolean
+    @Query(
+        "SELECT EXISTS(SELECT 1 FROM subscriptions WHERE uid = :uid AND is_active = 1 AND expiry_date IS NOT NULL AND expiry_date > :now)"
+    )
+    suspend fun hasActiveSubscription(uid: Long, now: Long = System.currentTimeMillis()): Boolean
 
-    @Query("SELECT EXISTS(SELECT 1 FROM subscriptions WHERE uid = :uid AND is_active = 1)")
-    fun observeHasActiveSubscription(uid: Long): Flow<Boolean>
+    @Query(
+        "SELECT EXISTS(SELECT 1 FROM subscriptions WHERE uid = :uid AND is_active = 1 AND expiry_date IS NOT NULL AND expiry_date > :now)"
+    )
+    fun observeHasActiveSubscription(uid: Long, now: Long = System.currentTimeMillis()): Flow<Boolean>
 
     @Query("SELECT EXISTS(SELECT 1 FROM subscriptions WHERE uid = :uid AND accessed_trial_on IS NOT NULL)")
     suspend fun hasAccessedTrial(uid: Long): Boolean

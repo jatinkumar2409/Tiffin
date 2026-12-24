@@ -3,6 +3,8 @@ package com.igurus.tiffin.screens.paywall
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.igurus.tiffin.core.Analytics
+import com.igurus.tiffin.core.AnalyticsEvents
 import com.igurus.tiffin.core.datastore.SessionManager
 import com.igurus.tiffin.core.room.entities.Subscription
 import com.igurus.tiffin.repos.SubscriptionRepository
@@ -21,7 +23,8 @@ import kotlinx.coroutines.launch
  */
 class PaywallViewModel(
     private val subscriptionRepository: SubscriptionRepository,
-    private val sessionManager: SessionManager
+    private val sessionManager: SessionManager,
+    private val analytics: Analytics
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(
@@ -60,13 +63,22 @@ class PaywallViewModel(
                 uid = session.uid,
                 isActive = true,
                 accessedTrialOn = now,
-                subscribedOn = now,
+                subscribedOn = null,
                 renewedOn = null,
                 expiryDate = trialExpiry
             )
 
             subscriptionRepository.saveSubscription(subscription)
-                .onSuccess {
+                .onSuccess { savedSubscription ->
+                    analytics.logEvent(
+                        name = AnalyticsEvents.PURCHASE_SUCCEEDED,
+                        properties = mapOf(
+                            "uid" to savedSubscription.uid,
+                            "subscription_id" to savedSubscription.id,
+                            "amount_now" to 1,
+                            "recurring_amount" to 249
+                        )
+                    )
                     _uiState.update { it.copy(paymentState = PaymentState.Success) }
                 }
                 .onFailure { throwable ->

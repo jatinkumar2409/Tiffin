@@ -18,6 +18,7 @@ import org.koin.core.module.dsl.viewModelOf
 import org.koin.dsl.module
 
 val appModule = module {
+    single<Analytics> { LogcatAnalytics() }
     single { TiffinDatabase.build(androidContext()) }
     single { get<TiffinDatabase>().userDao() }
     single { get<TiffinDatabase>().subscriptionDao() }
@@ -39,7 +40,8 @@ val appModule = module {
             kitchenId = kitchenId,
             repository = get(),
             subscriptionRepository = get(),
-            sessionManager = get()
+            sessionManager = get(),
+            analytics = get()
         )
     }
 }

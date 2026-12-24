@@ -3,6 +3,8 @@ package com.igurus.tiffin.screens.auth
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.igurus.tiffin.core.Analytics
+import com.igurus.tiffin.core.AnalyticsEvents
 import com.igurus.tiffin.core.datastore.SessionManager
 import com.igurus.tiffin.repos.AuthRepository
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -18,6 +20,7 @@ import kotlinx.coroutines.launch
 class AuthViewModel(
     private val authRepository: AuthRepository,
     private val sessionManager: SessionManager,
+    private val analytics: Analytics,
     private val savedStateHandle: SavedStateHandle
 ) : ViewModel() {
 
@@ -108,6 +111,15 @@ class AuthViewModel(
                         uid = user.uid,
                         name = user.name
                     )
+                    if (current.mode == AuthMode.SIGN_IN) {
+                        analytics.logEvent(
+                            name = AnalyticsEvents.USER_SIGNED_IN,
+                            properties = mapOf(
+                                "uid" to user.uid,
+                                "username" to user.username
+                            )
+                        )
+                    }
                     _uiState.update {
                         it.copy(
                             isLoading = false,

@@ -2,6 +2,8 @@ package com.igurus.tiffin.screens.kitchenDetails
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.igurus.tiffin.core.Analytics
+import com.igurus.tiffin.core.AnalyticsEvents
 import com.igurus.tiffin.core.datastore.SessionManager
 import com.igurus.tiffin.repos.KitchenRepository
 import com.igurus.tiffin.repos.SubscriptionRepository
@@ -27,7 +29,8 @@ class KitchenDetailsViewModel(
     private val kitchenId: String,
     private val repository: KitchenRepository,
     private val subscriptionRepository: SubscriptionRepository,
-    private val sessionManager: SessionManager
+    private val sessionManager: SessionManager,
+    private val analytics: Analytics
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow<KitchenDetailsUiState>(KitchenDetailsUiState.Loading)
@@ -61,7 +64,17 @@ class KitchenDetailsViewModel(
             val session = sessionManager.getCurrentSession()
             val destination = when {
                 session == null -> BookSlotDestination.Auth
-                subscriptionRepository.hasActiveSubscription(session.uid) -> BookSlotDestination.BookSlot
+                subscriptionRepository.hasActiveSubscription(session.uid) -> {
+                    analytics.logEvent(
+                        name = AnalyticsEvents.PAYWALL_SKIPPED_ACTIVE_SUBSCRIPTION,
+                        properties = mapOf(
+                            "uid" to session.uid,
+                            "kitchen_id" to kitchenId,
+                            "source" to "kitchen_details"
+                        )
+                    )
+                    BookSlotDestination.BookSlot
+                }
                 else -> BookSlotDestination.Paywall
             }
             _bookSlotDestination.value = destination

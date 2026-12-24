@@ -14,6 +14,7 @@ import com.igurus.tiffin.screens.bookSlot.BookSlotScreen
 import com.igurus.tiffin.screens.kitchenDetails.KitchenDetailsRoute
 import com.igurus.tiffin.screens.kitchens.KitchensRoute
 import com.igurus.tiffin.screens.paywall.PaywallRoute
+import com.igurus.tiffin.screens.splash.LaunchDestination
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
 import org.koin.compose.koinInject
@@ -38,14 +39,26 @@ data class BookSlotKey(val kitchenId: String) : NavKey
 
 /**
  * Top-level Navigation 3 host with a saveable back stack that survives
- * configuration changes and process death. Always starts on [KitchensListKey].
+ * configuration changes and process death.
+ *
+ * Initial back stack based on [launchDestination]:
+ * - [LaunchDestination.KITCHENS]: `[KitchensListKey]`
+ * - [LaunchDestination.AUTH]: `[KitchensListKey, AuthKey]`
+ * - [LaunchDestination.PAYWALL]: `[KitchensListKey, PaywallKey]`
  */
 @Composable
 fun TiffinNavDisplay(
+    launchDestination: LaunchDestination = LaunchDestination.KITCHENS,
     sessionManager: SessionManager = koinInject(),
-    subscriptionRepository: SubscriptionRepository = koinInject()
+    subscriptionRepository: SubscriptionRepository = koinInject(),
+    analytics: Analytics = koinInject()
 ) {
-    val backStack = rememberNavBackStack(KitchensListKey)
+    val initialStack = when (launchDestination) {
+        LaunchDestination.KITCHENS -> arrayOf<NavKey>(KitchensListKey)
+        LaunchDestination.AUTH -> arrayOf(KitchensListKey, AuthKey(redirectAfterAuth = true))
+        LaunchDestination.PAYWALL -> arrayOf(KitchensListKey, PaywallKey())
+    }
+    val backStack = rememberNavBackStack(*initialStack)
     val scope = rememberCoroutineScope()
 
     NavDisplay(
@@ -57,6 +70,9 @@ fun TiffinNavDisplay(
                     KitchensRoute(
                         onKitchenClick = { kitchen ->
                             backStack.add(KitchenDetailsKey(kitchenId = kitchen.id))
+                        },
+                        onSignInClick = {
+                            backStack.add(AuthKey(redirectAfterAuth = false))
                         }
                     )
                 }
@@ -94,8 +110,18 @@ fun TiffinNavDisplay(
                                     val session = sessionManager.getCurrentSession()
                                     val hasActiveSub = session != null &&
                                         subscriptionRepository.hasActiveSubscription(session.uid)
-                                    if (hasActiveSub && targetKitchenId != null) {
-                                        backStack.add(BookSlotKey(kitchenId = targetKitchenId))
+                                    if (hasActiveSub) {
+                                        analytics.logEvent(
+                                            name = AnalyticsEvents.PAYWALL_SKIPPED_ACTIVE_SUBSCRIPTION,
+                                            properties = mapOf(
+                                                "uid" to session.uid,
+                                                "kitchen_id" to targetKitchenId,
+                                                "source" to "post_auth"
+                                            )
+                                        )
+                                        if (targetKitchenId != null) {
+                                            backStack.add(BookSlotKey(kitchenId = targetKitchenId))
+                                        }
                                     } else {
                                         backStack.add(PaywallKey(kitchenId = targetKitchenId))
                                     }

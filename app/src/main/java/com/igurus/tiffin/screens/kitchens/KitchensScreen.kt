@@ -79,14 +79,19 @@ import org.koin.compose.viewmodel.koinViewModel
 @Composable
 fun KitchensRoute(
     onKitchenClick: (Kitchen) -> Unit = {},
+    onSignInClick: () -> Unit = {},
     modifier: Modifier = Modifier,
     viewModel: KitchensViewModel = koinViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val isLoggedIn by viewModel.isLoggedIn.collectAsStateWithLifecycle()
 
     KitchensScreen(
         uiState = uiState,
+        isLoggedIn = isLoggedIn,
         onKitchenClick = onKitchenClick,
+        onSignInClick = onSignInClick,
+        onSignOutClick = viewModel::signOut,
         onRetry = viewModel::retry,
         onSearchQueryChange = viewModel::onSearchQueryChange,
         onVegOnlyChange = viewModel::onVegOnlyChange,
@@ -107,7 +112,10 @@ fun KitchensScreen(
     onSearchQueryChange: (String) -> Unit,
     onVegOnlyChange: (Boolean) -> Unit,
     onClearFilters: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    isLoggedIn: Boolean = false,
+    onSignInClick: () -> Unit = {},
+    onSignOutClick: () -> Unit = {}
 ) {
     Scaffold(
         modifier = modifier.fillMaxSize(),
@@ -134,6 +142,22 @@ fun KitchensScreen(
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
+                    }
+                },
+                actions = {
+                    TextButton(
+                        onClick = if (isLoggedIn) onSignOutClick else onSignInClick
+                    ) {
+                        Text(
+                            text = if (isLoggedIn) "Sign Out" else "Sign In",
+                            style = MaterialTheme.typography.labelLarge,
+                            fontWeight = FontWeight.SemiBold,
+                            color = if (isLoggedIn) {
+                                MaterialTheme.colorScheme.error
+                            } else {
+                                MaterialTheme.colorScheme.primary
+                            }
+                        )
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
@@ -700,6 +724,7 @@ private fun KitchensSuccessDarkPreview() {
     TiffinTheme(darkTheme = true) {
         KitchensScreen(
             uiState = KitchensUiState.Success(kitchens = previewKitchens),
+            isLoggedIn = true,
             onKitchenClick = {},
             onRetry = {},
             onSearchQueryChange = {},

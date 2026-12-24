@@ -3,6 +3,9 @@ package com.igurus.tiffin.screens.kitchens
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.igurus.tiffin.core.Analytics
+import com.igurus.tiffin.core.AnalyticsEvents
+import com.igurus.tiffin.core.datastore.SessionManager
 import com.igurus.tiffin.models.Kitchen
 import com.igurus.tiffin.repos.KitchenRepository
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -17,6 +20,8 @@ import kotlinx.coroutines.launch
  */
 class KitchensViewModel(
     private val repository: KitchenRepository,
+    private val sessionManager: SessionManager,
+    private val analytics: Analytics,
     private val savedStateHandle: SavedStateHandle
 ) : ViewModel() {
 
@@ -61,6 +66,13 @@ class KitchensViewModel(
         initialValue = KitchensUiState.Loading
     )
 
+    val isLoggedIn: StateFlow<Boolean> = sessionManager.isLoggedInFlow
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5_000),
+            initialValue = false
+        )
+
     init {
         loadKitchens()
     }
@@ -71,6 +83,10 @@ class KitchensViewModel(
             repository.getKitchens()
                 .onSuccess { kitchens ->
                     loadState.value = LoadState.Loaded(kitchens)
+                    analytics.logEvent(
+                        name = AnalyticsEvents.KITCHENS_LOADED,
+                        properties = mapOf("count" to kitchens.size)
+                    )
                 }
                 .onFailure { throwable ->
                     loadState.value = LoadState.Error(
@@ -96,6 +112,12 @@ class KitchensViewModel(
     fun clearFilters() {
         savedStateHandle[KEY_SEARCH_QUERY] = ""
         savedStateHandle[KEY_VEG_ONLY] = false
+    }
+
+    fun signOut() {
+        viewModelScope.launch {
+            sessionManager.clearSession()
+        }
     }
 
     private companion object {

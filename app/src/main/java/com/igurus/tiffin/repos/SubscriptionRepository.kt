@@ -110,20 +110,20 @@ class LocalSubscriptionRepository(
         }
 
     override suspend fun hasActiveSubscription(uid: Long): Boolean = withContext(ioDispatcher) {
-        val subscription = subscriptionDao.getActiveSubscription(uid) ?: return@withContext false
-        val expiry = subscription.expiryDate
-        expiry == null || expiry > nowProvider()
+        val subscription = subscriptionDao.getActiveSubscription(uid)
+        isSubscriptionActive(subscription, nowProvider())
     }
 
     override fun observeHasActiveSubscription(uid: Long): Flow<Boolean> =
         subscriptionDao.observeActiveSubscription(uid).map { subscription ->
-            if (subscription == null) {
-                false
-            } else {
-                val expiry = subscription.expiryDate
-                expiry == null || expiry > nowProvider()
-            }
+            isSubscriptionActive(subscription, nowProvider())
         }
+
+    private fun isSubscriptionActive(subscription: Subscription?, now: Long): Boolean {
+        if (subscription == null || !subscription.isActive) return false
+        val expiry = subscription.expiryDate ?: return false
+        return expiry > now
+    }
 
     override suspend fun getSubscriptionByUser(uid: Long): Subscription? =
         withContext(ioDispatcher) {
