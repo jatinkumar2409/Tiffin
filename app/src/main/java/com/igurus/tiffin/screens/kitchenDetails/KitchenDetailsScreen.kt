@@ -78,7 +78,7 @@ import org.koin.core.parameter.parametersOf
 fun KitchenDetailsRoute(
     kitchenId: String,
     onBackClick: () -> Unit,
-    onSubscribeClick: (Kitchen) -> Unit = {},
+    onBookSlotClick: (Kitchen) -> Unit = {},
     modifier: Modifier = Modifier,
     viewModel: KitchenDetailsViewModel = koinViewModel(
         key = kitchenId,
@@ -90,7 +90,7 @@ fun KitchenDetailsRoute(
     KitchenDetailsScreen(
         uiState = uiState,
         onBackClick = onBackClick,
-        onSubscribeClick = onSubscribeClick,
+        onBookSlotClick = onBookSlotClick,
         onRetry = viewModel::retry,
         modifier = modifier
     )
@@ -98,14 +98,14 @@ fun KitchenDetailsRoute(
 
 /**
  * Stateless Kitchen Details screen displaying the kitchen summary,
- * its 7-day weekly menu, and a sticky Subscribe button.
+ * its 7-day weekly menu, and a sticky Book Slot button.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun KitchenDetailsScreen(
     uiState: KitchenDetailsUiState,
     onBackClick: () -> Unit,
-    onSubscribeClick: (Kitchen) -> Unit,
+    onBookSlotClick: (Kitchen) -> Unit,
     onRetry: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -144,9 +144,9 @@ fun KitchenDetailsScreen(
         },
         bottomBar = {
             if (uiState is KitchenDetailsUiState.Success) {
-                SubscribeBottomBar(
+                BookSlotBottomBar(
                     pricePerTiffin = uiState.kitchen.pricePerTiffin,
-                    onSubscribeClick = { onSubscribeClick(uiState.kitchen) }
+                    onBookSlotClick = { onBookSlotClick(uiState.kitchen) }
                 )
             }
         }
@@ -532,9 +532,9 @@ private fun MealRow(
 }
 
 @Composable
-private fun SubscribeBottomBar(
+private fun BookSlotBottomBar(
     pricePerTiffin: Int,
-    onSubscribeClick: () -> Unit,
+    onBookSlotClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Surface(
@@ -570,12 +570,12 @@ private fun SubscribeBottomBar(
                 }
 
                 Button(
-                    onClick = onSubscribeClick,
+                    onClick = onBookSlotClick,
                     shape = RoundedCornerShape(14.dp),
                     contentPadding = PaddingValues(horizontal = 32.dp, vertical = 14.dp)
                 ) {
                     Text(
-                        text = "Subscribe",
+                        text = "Book Slot",
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.SemiBold
                     )
@@ -718,7 +718,7 @@ private fun KitchenDetailsLightPreview() {
         KitchenDetailsScreen(
             uiState = KitchenDetailsUiState.Success(previewKitchen),
             onBackClick = {},
-            onSubscribeClick = {},
+            onBookSlotClick = {},
             onRetry = {}
         )
     }
@@ -731,7 +731,7 @@ private fun KitchenDetailsDarkPreview() {
         KitchenDetailsScreen(
             uiState = KitchenDetailsUiState.Success(previewKitchen),
             onBackClick = {},
-            onSubscribeClick = {},
+            onBookSlotClick = {},
             onRetry = {}
         )
     }
@@ -744,7 +744,7 @@ private fun KitchenDetailsLoadingPreview() {
         KitchenDetailsScreen(
             uiState = KitchenDetailsUiState.Loading,
             onBackClick = {},
-            onSubscribeClick = {},
+            onBookSlotClick = {},
             onRetry = {}
         )
     }
@@ -757,7 +757,7 @@ private fun KitchenDetailsErrorPreview() {
         KitchenDetailsScreen(
             uiState = KitchenDetailsUiState.Error("Kitchen not found."),
             onBackClick = {},
-            onSubscribeClick = {},
+            onBookSlotClick = {},
             onRetry = {}
         )
     }
