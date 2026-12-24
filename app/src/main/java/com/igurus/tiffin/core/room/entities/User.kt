@@ -1,4 +1,4 @@
-package com.igurus.tiffin.core.room
+package com.igurus.tiffin.core.room.entities
 
 import androidx.room.ColumnInfo
 import androidx.room.Entity

@@ -1,8 +1,8 @@
 package com.igurus.tiffin.repos
 
 import android.database.sqlite.SQLiteConstraintException
-import com.igurus.tiffin.core.room.User
-import com.igurus.tiffin.core.room.UserDao
+import com.igurus.tiffin.core.room.entities.User
+import com.igurus.tiffin.core.room.daos.UserDao
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers

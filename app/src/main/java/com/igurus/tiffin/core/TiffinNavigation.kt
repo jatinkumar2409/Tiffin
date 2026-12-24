@@ -8,17 +8,19 @@ import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import com.igurus.tiffin.core.datastore.SessionManager
+import com.igurus.tiffin.repos.SubscriptionRepository
 import com.igurus.tiffin.screens.auth.AuthRoute
+import com.igurus.tiffin.screens.bookSlot.BookSlotScreen
 import com.igurus.tiffin.screens.kitchenDetails.KitchenDetailsRoute
 import com.igurus.tiffin.screens.kitchens.KitchensRoute
-import com.igurus.tiffin.screens.paywall.PaywallScreen
+import com.igurus.tiffin.screens.paywall.PaywallRoute
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
 import org.koin.compose.koinInject
 
 @Serializable
 data class AuthKey(
-    val redirectToPaywall: Boolean = false,
+    val redirectAfterAuth: Boolean = false,
     val kitchenId: String? = null
 ) : NavKey
 
@@ -31,13 +33,17 @@ data class KitchenDetailsKey(val kitchenId: String) : NavKey
 @Serializable
 data class PaywallKey(val kitchenId: String? = null) : NavKey
 
+@Serializable
+data class BookSlotKey(val kitchenId: String) : NavKey
+
 /**
  * Top-level Navigation 3 host with a saveable back stack that survives
  * configuration changes and process death. Always starts on [KitchensListKey].
  */
 @Composable
 fun TiffinNavDisplay(
-    sessionManager: SessionManager = koinInject()
+    sessionManager: SessionManager = koinInject(),
+    subscriptionRepository: SubscriptionRepository = koinInject()
 ) {
     val backStack = rememberNavBackStack(KitchensListKey)
     val scope = rememberCoroutineScope()
@@ -61,20 +67,19 @@ fun TiffinNavDisplay(
                         onBackClick = dropUnlessResumed {
                             backStack.removeLastOrNull()
                         },
-                        onBookSlotClick = { kitchen ->
-                            scope.launch {
-                                val hasActiveSession = sessionManager.getCurrentSession() != null
-                                if (hasActiveSession) {
-                                    backStack.add(PaywallKey(kitchenId = kitchen.id))
-                                } else {
-                                    backStack.add(
-                                        AuthKey(
-                                            redirectToPaywall = true,
-                                            kitchenId = kitchen.id
-                                        )
-                                    )
-                                }
-                            }
+                        onNavigateToAuth = {
+                            backStack.add(
+                                AuthKey(
+                                    redirectAfterAuth = true,
+                                    kitchenId = key.kitchenId
+                                )
+                            )
+                        },
+                        onNavigateToPaywall = {
+                            backStack.add(PaywallKey(kitchenId = key.kitchenId))
+                        },
+                        onNavigateToBookSlot = {
+                            backStack.add(BookSlotKey(kitchenId = key.kitchenId))
                         }
                     )
                 }
@@ -83,15 +88,41 @@ fun TiffinNavDisplay(
                     AuthRoute(
                         onAuthSuccess = {
                             backStack.removeLastOrNull()
-                            if (key.redirectToPaywall) {
-                                backStack.add(PaywallKey(kitchenId = key.kitchenId))
+                            if (key.redirectAfterAuth) {
+                                val targetKitchenId = key.kitchenId
+                                scope.launch {
+                                    val session = sessionManager.getCurrentSession()
+                                    val hasActiveSub = session != null &&
+                                        subscriptionRepository.hasActiveSubscription(session.uid)
+                                    if (hasActiveSub && targetKitchenId != null) {
+                                        backStack.add(BookSlotKey(kitchenId = targetKitchenId))
+                                    } else {
+                                        backStack.add(PaywallKey(kitchenId = targetKitchenId))
+                                    }
+                                }
                             }
                         }
                     )
                 }
 
                 is PaywallKey -> NavEntry(key) {
-                    PaywallScreen(
+                    PaywallRoute(
+                        onBackClick = dropUnlessResumed {
+                            backStack.removeLastOrNull()
+                        },
+                        onSubscriptionSuccess = {
+                            backStack.removeLastOrNull()
+                            val targetKitchenId = key.kitchenId
+                            if (targetKitchenId != null) {
+                                backStack.add(BookSlotKey(kitchenId = targetKitchenId))
+                            }
+                        }
+                    )
+                }
+
+                is BookSlotKey -> NavEntry(key) {
+                    BookSlotScreen(
+                        kitchenId = key.kitchenId,
                         onBackClick = dropUnlessResumed {
                             backStack.removeLastOrNull()
                         }

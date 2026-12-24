@@ -2,22 +2,39 @@ package com.igurus.tiffin.screens.kitchenDetails
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.igurus.tiffin.core.datastore.SessionManager
 import com.igurus.tiffin.repos.KitchenRepository
+import com.igurus.tiffin.repos.SubscriptionRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
 /**
- * ViewModel responsible for loading a single kitchen's details and weekly menu.
+ * Target destination after evaluating session and subscription status on "Book Slot".
+ */
+sealed interface BookSlotDestination {
+    data object Auth : BookSlotDestination
+    data object Paywall : BookSlotDestination
+    data object BookSlot : BookSlotDestination
+}
+
+/**
+ * ViewModel responsible for loading a single kitchen's details and weekly menu,
+ * and gating slot booking on active session + active subscription.
  */
 class KitchenDetailsViewModel(
     private val kitchenId: String,
-    private val repository: KitchenRepository
+    private val repository: KitchenRepository,
+    private val subscriptionRepository: SubscriptionRepository,
+    private val sessionManager: SessionManager
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow<KitchenDetailsUiState>(KitchenDetailsUiState.Loading)
     val uiState: StateFlow<KitchenDetailsUiState> = _uiState.asStateFlow()
+
+    private val _bookSlotDestination = MutableStateFlow<BookSlotDestination?>(null)
+    val bookSlotDestination: StateFlow<BookSlotDestination?> = _bookSlotDestination.asStateFlow()
 
     init {
         loadKitchenDetails()
@@ -37,6 +54,22 @@ class KitchenDetailsViewModel(
                     )
                 }
         }
+    }
+
+    fun onBookSlotRequested() {
+        viewModelScope.launch {
+            val session = sessionManager.getCurrentSession()
+            val destination = when {
+                session == null -> BookSlotDestination.Auth
+                subscriptionRepository.hasActiveSubscription(session.uid) -> BookSlotDestination.BookSlot
+                else -> BookSlotDestination.Paywall
+            }
+            _bookSlotDestination.value = destination
+        }
+    }
+
+    fun consumeBookSlotDestination() {
+        _bookSlotDestination.value = null
     }
 
     fun retry() {

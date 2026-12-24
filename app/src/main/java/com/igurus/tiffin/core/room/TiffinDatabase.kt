@@ -4,6 +4,10 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import com.igurus.tiffin.core.room.daos.SubscriptionDao
+import com.igurus.tiffin.core.room.daos.UserDao
+import com.igurus.tiffin.core.room.entities.Subscription
+import com.igurus.tiffin.core.room.entities.User
 
 /**
  * Main Room database for local Tiffin app persistence.
@@ -13,7 +17,7 @@ import androidx.room.RoomDatabase
         User::class,
         Subscription::class
     ],
-    version = 2,
+    version = 3,
     exportSchema = false
 )
 abstract class TiffinDatabase : RoomDatabase() {

@@ -1,4 +1,4 @@
-package com.igurus.tiffin.core.room
+package com.igurus.tiffin.core.room.daos
 
 import androidx.room.Dao
 import androidx.room.Delete
@@ -6,6 +6,7 @@ import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Update
+import com.igurus.tiffin.core.room.entities.User
 import kotlinx.coroutines.flow.Flow
 
 /**

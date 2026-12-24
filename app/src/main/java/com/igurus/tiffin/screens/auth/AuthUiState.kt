@@ -1,6 +1,6 @@
 package com.igurus.tiffin.screens.auth
 
-import com.igurus.tiffin.core.room.User
+import com.igurus.tiffin.core.room.entities.User
 
 /**
  * Active mode displayed on the authentication screen.

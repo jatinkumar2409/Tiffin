@@ -1,4 +1,4 @@
-package com.igurus.tiffin.core.room
+package com.igurus.tiffin.core.room.daos
 
 import androidx.room.Dao
 import androidx.room.Delete
@@ -6,6 +6,7 @@ import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Update
+import com.igurus.tiffin.core.room.entities.Subscription
 import kotlinx.coroutines.flow.Flow
 
 /**
@@ -49,6 +50,7 @@ interface SubscriptionDao {
         UPDATE subscriptions
         SET is_active = :isActive,
             subscribed_on = :subscribedOn,
+            renewed_on = :renewedOn,
             expiry_date = :expiryDate
         WHERE uid = :uid
         """
@@ -57,7 +59,21 @@ interface SubscriptionDao {
         uid: Long,
         isActive: Boolean,
         subscribedOn: Long?,
+        renewedOn: Long?,
         expiryDate: Long?
+    )
+
+    @Query(
+        """
+        UPDATE subscriptions
+        SET is_active = 0,
+            expiry_date = :revertedAt
+        WHERE uid = :uid AND is_active = 1
+        """
+    )
+    suspend fun revertActiveSubscription(
+        uid: Long,
+        revertedAt: Long
     )
 
     @Query("UPDATE subscriptions SET is_active = 0 WHERE uid = :uid")

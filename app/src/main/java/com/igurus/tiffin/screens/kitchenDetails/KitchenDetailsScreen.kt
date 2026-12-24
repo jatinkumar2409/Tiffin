@@ -35,6 +35,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -78,7 +79,9 @@ import org.koin.core.parameter.parametersOf
 fun KitchenDetailsRoute(
     kitchenId: String,
     onBackClick: () -> Unit,
-    onBookSlotClick: (Kitchen) -> Unit = {},
+    onNavigateToAuth: () -> Unit = {},
+    onNavigateToPaywall: () -> Unit = {},
+    onNavigateToBookSlot: () -> Unit = {},
     modifier: Modifier = Modifier,
     viewModel: KitchenDetailsViewModel = koinViewModel(
         key = kitchenId,
@@ -86,11 +89,33 @@ fun KitchenDetailsRoute(
     )
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val destination by viewModel.bookSlotDestination.collectAsStateWithLifecycle()
+
+    LaunchedEffect(destination) {
+        when (destination) {
+            BookSlotDestination.Auth -> {
+                onNavigateToAuth()
+                viewModel.consumeBookSlotDestination()
+            }
+
+            BookSlotDestination.Paywall -> {
+                onNavigateToPaywall()
+                viewModel.consumeBookSlotDestination()
+            }
+
+            BookSlotDestination.BookSlot -> {
+                onNavigateToBookSlot()
+                viewModel.consumeBookSlotDestination()
+            }
+
+            null -> Unit
+        }
+    }
 
     KitchenDetailsScreen(
         uiState = uiState,
         onBackClick = onBackClick,
-        onBookSlotClick = onBookSlotClick,
+        onBookSlotClick = { viewModel.onBookSlotRequested() },
         onRetry = viewModel::retry,
         modifier = modifier
     )

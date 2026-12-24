@@ -1,5 +1,6 @@
 package com.igurus.tiffin.screens.paywall
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -23,6 +24,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -32,7 +34,8 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -45,10 +48,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.igurus.tiffin.ui.theme.TiffinTheme
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
+import org.koin.compose.viewmodel.koinViewModel
 
 /**
  * Formats the calendar date 24 hours from now in an API-24 safe way.
@@ -62,16 +69,50 @@ fun formatNextBillingDate(nowMillis: Long = System.currentTimeMillis()): String 
 }
 
 /**
- * Paywall screen displaying trial pricing, clear billing terms, and a subscribe CTA.
+ * Stateful route connecting [PaywallViewModel] to [PaywallScreen].
+ */
+@Composable
+fun PaywallRoute(
+    onBackClick: () -> Unit,
+    onSubscriptionSuccess: () -> Unit,
+    modifier: Modifier = Modifier,
+    viewModel: PaywallViewModel = koinViewModel()
+) {
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+    LaunchedEffect(uiState.paymentState) {
+        if (uiState.paymentState is PaymentState.Success) {
+            onSubscriptionSuccess()
+            viewModel.consumeSuccess()
+        }
+    }
+
+    PaywallScreen(
+        uiState = uiState,
+        onBackClick = onBackClick,
+        onStartTrialClick = viewModel::startTrial,
+        modifier = modifier
+    )
+}
+
+/**
+ * Stateless paywall screen displaying trial pricing, clear billing terms,
+ * error feedback, and a non-dismissible loading dialog while payment is in progress.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PaywallScreen(
+    uiState: PaywallUiState,
     onBackClick: () -> Unit,
-    modifier: Modifier = Modifier,
-    onContinueToPayClick: () -> Unit = {},
-    billingDateText: String = remember { formatNextBillingDate() }
+    onStartTrialClick: () -> Unit,
+    modifier: Modifier = Modifier
 ) {
+    if (uiState.isProcessing) {
+        PaymentProcessingDialog()
+    }
+
+    val errorMessage = (uiState.paymentState as? PaymentState.Error)?.message
+
     Scaffold(
         modifier = modifier.fillMaxSize(),
         containerColor = MaterialTheme.colorScheme.background,
@@ -86,9 +127,14 @@ fun PaywallScreen(
                     )
                 },
                 navigationIcon = {
-                    IconButton(onClick = onBackClick) {
+                    IconButton(
+                        onClick = onBackClick,
+                        enabled = !uiState.isProcessing
+                    ) {
                         BackArrowIcon(
-                            tint = MaterialTheme.colorScheme.onBackground,
+                            tint = MaterialTheme.colorScheme.onBackground.copy(
+                                alpha = if (uiState.isProcessing) 0.4f else 1f
+                            ),
                             modifier = Modifier.size(22.dp)
                         )
                     }
@@ -111,7 +157,8 @@ fun PaywallScreen(
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Button(
-                        onClick = onContinueToPayClick,
+                        onClick = onStartTrialClick,
+                        enabled = !uiState.isProcessing,
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(52.dp),
@@ -119,14 +166,14 @@ fun PaywallScreen(
                         contentPadding = PaddingValues(vertical = 14.dp)
                     ) {
                         Text(
-                            text = "Start ₹1 Trial",
+                            text = if (uiState.isProcessing) "Processing…" else "Start ₹1 Trial",
                             style = MaterialTheme.typography.titleSmall,
                             fontWeight = FontWeight.SemiBold
                         )
                     }
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        text = "Cancel anytime before $billingDateText",
+                        text = "Cancel anytime before ${uiState.billingDateText}",
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -196,9 +243,27 @@ fun PaywallScreen(
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        text = "₹1 is charged now and ₹249 will be charged on $billingDateText.",
+                        text = "₹1 is charged now and ₹249 will be charged on ${uiState.billingDateText}.",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onPrimaryContainer
+                    )
+                }
+            }
+
+            AnimatedVisibility(visible = errorMessage != null) {
+                Surface(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = 14.dp),
+                    shape = RoundedCornerShape(12.dp),
+                    color = MaterialTheme.colorScheme.errorContainer,
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.error.copy(alpha = 0.25f))
+                ) {
+                    Text(
+                        text = errorMessage.orEmpty(),
+                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onErrorContainer
                     )
                 }
             }
@@ -220,11 +285,38 @@ fun PaywallScreen(
                         .padding(16.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    BenefitRow(text = "Subscribe to any of the 12 verified home kitchens")
+                    BenefitRow(text = "Unlock slot booking & member perks across all 12 kitchens")
                     BenefitRow(text = "Full 7-day lunch and dinner menu visibility")
                     BenefitRow(text = "Priority daily slot booking with flexible switching")
                     BenefitRow(text = "Cancel anytime with no hidden fees")
                 }
+            }
+        }
+    }
+}
+
+@Composable
+private fun PaymentProcessingDialog() {
+    Dialog(
+        onDismissRequest = {},
+        properties = DialogProperties(
+            dismissOnBackPress = false,
+            dismissOnClickOutside = false
+        )
+    ) {
+        Surface(
+            shape = RoundedCornerShape(20.dp),
+            color = MaterialTheme.colorScheme.surfaceContainerHigh,
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+        ) {
+            Column(
+                modifier = Modifier.padding(horizontal = 32.dp, vertical = 28.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                CircularProgressIndicator(
+                    color = MaterialTheme.colorScheme.primary,
+                    trackColor = MaterialTheme.colorScheme.primaryContainer
+                )
             }
         }
     }
@@ -315,8 +407,9 @@ private fun CheckBadgeIcon(
 private fun PaywallLightPreview() {
     TiffinTheme(darkTheme = false) {
         PaywallScreen(
+            uiState = PaywallUiState(billingDateText = "December 25, 2026"),
             onBackClick = {},
-            billingDateText = "December 25, 2026"
+            onStartTrialClick = {}
         )
     }
 }
@@ -326,8 +419,39 @@ private fun PaywallLightPreview() {
 private fun PaywallDarkPreview() {
     TiffinTheme(darkTheme = true) {
         PaywallScreen(
+            uiState = PaywallUiState(billingDateText = "December 25, 2026"),
             onBackClick = {},
-            billingDateText = "December 25, 2026"
+            onStartTrialClick = {}
+        )
+    }
+}
+
+@Preview(name = "Paywall Processing", showBackground = true)
+@Composable
+private fun PaywallProcessingPreview() {
+    TiffinTheme(darkTheme = false) {
+        PaywallScreen(
+            uiState = PaywallUiState(
+                billingDateText = "December 25, 2026",
+                paymentState = PaymentState.Processing
+            ),
+            onBackClick = {},
+            onStartTrialClick = {}
+        )
+    }
+}
+
+@Preview(name = "Paywall Error", showBackground = true)
+@Composable
+private fun PaywallErrorPreview() {
+    TiffinTheme(darkTheme = false) {
+        PaywallScreen(
+            uiState = PaywallUiState(
+                billingDateText = "December 25, 2026",
+                paymentState = PaymentState.Error("Payment failed. Please try again.")
+            ),
+            onBackClick = {},
+            onStartTrialClick = {}
         )
     }
 }

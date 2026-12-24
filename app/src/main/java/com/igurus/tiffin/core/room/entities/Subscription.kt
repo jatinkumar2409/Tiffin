@@ -1,4 +1,4 @@
-package com.igurus.tiffin.core.room
+package com.igurus.tiffin.core.room.entities
 
 import androidx.room.ColumnInfo
 import androidx.room.Entity
@@ -32,6 +32,8 @@ data class Subscription(
     val accessedTrialOn: Long? = null,
     @ColumnInfo(name = "subscribed_on")
     val subscribedOn: Long? = null,
+    @ColumnInfo(name = "renewed_on")
+    val renewedOn: Long? = null,
     @ColumnInfo(name = "expiry_date")
     val expiryDate: Long? = null
 )
